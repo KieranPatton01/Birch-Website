@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (_) { }
+  </script>
+  <title>Birch: Safe Adult-Free Browser</title>
+  <meta name="description"
+    content="A calm, private Android browser that filters adult images on your phone, with a local Parent PIN lock and zero server tracking.">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='16 8 68 84'%3E%3Cpath fill='%230F766E' d='M46.5,88 Q48,70 48,54 L52,54 Q52,70 53.5,88 Z'/%3E%3Cpath stroke='%23FFFFFF' stroke-width='1.5' stroke-linecap='round' d='M48.5,80 L51.5,80 M48.2,72 L50.6,72 M49.4,64 L51.8,64'/%3E%3Cg fill='none' stroke='%230F766E' stroke-linecap='round'%3E%3Cpath d='M49,56 Q40,48 31,45' stroke-width='2.4'/%3E%3Cpath d='M49,50 Q42,38 36,28' stroke-width='2.0'/%3E%3Cpath d='M44,49 Q37,43 32,37' stroke-width='1.6'/%3E%3Cpath d='M51,56 Q60,48 69,45' stroke-width='2.4'/%3E%3Cpath d='M51,50 Q58,38 64,28' stroke-width='2.0'/%3E%3Cpath d='M56,49 Q63,43 68,37' stroke-width='1.6'/%3E%3Cpath d='M50,54 L50,24' stroke-width='2.2'/%3E%3C/g%3E%3Cg fill='%230F766E'%3E%3Cpath d='M31,45 Q24,42 25,48 Q30,49 31,45 Z'/%3E%3Cpath d='M69,45 Q76,42 75,48 Q70,49 69,45 Z'/%3E%3Cpath d='M36,41 Q30,36 33,33 Q38,36 36,41 Z'/%3E%3Cpath d='M64,41 Q70,36 67,33 Q62,36 64,41 Z'/%3E%3Cpath d='M32,37 Q25,33 28,29 Q33,32 32,37 Z'/%3E%3Cpath d='M68,37 Q75,33 72,29 Q67,32 68,37 Z'/%3E%3Cpath d='M41,34 Q36,27 40,24 Q44,29 41,34 Z'/%3E%3Cpath d='M59,34 Q64,27 60,24 Q56,29 59,34 Z'/%3E%3Cpath d='M36,28 Q31,21 36,19 Q39,23 36,28 Z'/%3E%3Cpath d='M64,28 Q69,21 64,19 Q61,23 64,28 Z'/%3E%3Cpath d='M50,24 Q45,16 50,12 Q55,16 50,24 Z'/%3E%3Cpath d='M45,27 Q41,20 46,18 Q49,22 45,27 Z'/%3E%3Cpath d='M55,27 Q59,20 54,18 Q51,22 55,27 Z'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <a class="brand" href="#overview">
+        <svg class="brand-mark brand-tree-mark" viewBox="16 8 68 84" fill="none" aria-hidden="true">
+          <path fill="currentColor" d="M46.5,88 Q48,70 48,54 L52,54 Q52,70 53.5,88 Z"></path>
+          <path stroke="var(--bg-grouped)" stroke-width="1.5" stroke-linecap="round"
+            d="M48.5,80 L51.5,80 M48.2,72 L50.6,72 M49.4,64 L51.8,64"></path>
+          <g stroke="currentColor" stroke-linecap="round">
+            <path d="M49,56 Q40,48 31,45" stroke-width="2.4"></path>
+            <path d="M49,50 Q42,38 36,28" stroke-width="2.0"></path>
+            <path d="M44,49 Q37,43 32,37" stroke-width="1.6"></path>
+            <path d="M51,56 Q60,48 69,45" stroke-width="2.4"></path>
+            <path d="M51,50 Q58,38 64,28" stroke-width="2.0"></path>
+            <path d="M56,49 Q63,43 68,37" stroke-width="1.6"></path>
+            <path d="M50,54 L50,24" stroke-width="2.2"></path>
+          </g>
+          <g fill="currentColor">
+            <path d="M31,45 Q24,42 25,48 Q30,49 31,45 Z"></path>
+            <path d="M69,45 Q76,42 75,48 Q70,49 69,45 Z"></path>
+            <path d="M36,41 Q30,36 33,33 Q38,36 36,41 Z"></path>
+            <path d="M64,41 Q70,36 67,33 Q62,36 64,41 Z"></path>
+            <path d="M32,37 Q25,33 28,29 Q33,32 32,37 Z"></path>
+            <path d="M68,37 Q75,33 72,29 Q67,32 68,37 Z"></path>
+            <path d="M41,34 Q36,27 40,24 Q44,29 41,34 Z"></path>
+            <path d="M59,34 Q64,27 60,24 Q56,29 59,34 Z"></path>
+            <path d="M36,28 Q31,21 36,19 Q39,23 36,28 Z"></path>
+            <path d="M64,28 Q69,21 64,19 Q61,23 64,28 Z"></path>
+            <path d="M50,24 Q45,16 50,12 Q55,16 50,24 Z"></path>
+            <path d="M45,27 Q41,20 46,18 Q49,22 45,27 Z"></path>
+            <path d="M55,27 Q59,20 54,18 Q51,22 55,27 Z"></path>
+          </g>
+        </svg>
+        <span>Birch Browser</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#support">Support</a></li>
+        </ul>
+      </nav>
+
+      <div class="theme-segmented" role="group" aria-label="Theme">
+        <button class="theme-btn" type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button class="theme-btn" type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        <button class="theme-btn" type="button" data-theme-choice="system" aria-pressed="true"
+          title="Follow device theme">System</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="overview" class="hero" aria-labelledby="overview-heading">
+      <div class="hero-copy">
+        <h1 id="overview-heading">Birch: Safe Adult-Free Browser</h1>
+        <p>
+          A calm, private Android browser that checks and hides adult images directly on your phone. Free to use with no
+          accounts, no ads, and nothing sent to our servers.
+        </p>
+      </div>
+
+      <div class="stage-grid">
+        <article class="stage-card" aria-label="On-device image filtering walkthrough">
+          <div class="stage-viewport">
+            <div id="lottie-protection" class="lottie-host" role="img"
+              aria-label="Animation showing Birch checking and hiding explicit images on your phone">
+              <div class="static-fallback">
+                On-device image filter preview
+              </div>
+            </div>
+          </div>
+          <div class="stage-caption">
+            <h3>On-device image filtering</h3>
+            <p>Images are checked privately on your phone before they appear, so everyday websites and search results
+              stay usable.</p>
+          </div>
+        </article>
+
+        <article class="stage-card" aria-label="Customisable filtering walkthrough">
+          <div class="stage-viewport">
+            <div id="lottie-branch" class="lottie-host" role="img"
+              aria-label="Birch branch animation representing customisable content filtering">
+              <div class="static-fallback">
+                Customisable filtering preview
+              </div>
+            </div>
+          </div>
+          <div class="stage-caption">
+            <h3>Customisable filtering</h3>
+            <p>Filter out whatever level of content you want—switch between Balanced or Strict filtering, adjust
+              SafeSearch, video blocking, and allowed sites, or lock your setup with a 4-digit PIN.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="card-grid">
+        <div class="surface-card">
+          <h3>How filtering works</h3>
+          <p>
+            Birch checks pictures right on your phone and replaces unwanted ones with a plain gray card. Automated
+            filtering isn’t 100% perfect, so Strict mode adds SafeSearch, optional video blocking, and an Allowed
+            websites list.
+          </p>
+        </div>
+        <div class="surface-card">
+          <h3>Important device limits</h3>
+          <p>
+            Birch cannot block other browsers installed on your phone or stop someone from uninstalling it. If you are
+            setting up a shared or family phone, pair Birch with <strong>Google Family Link</strong> to restrict other
+            browsers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Privacy Policy</h2>
+      <p>
+        This Privacy Policy covers <strong>Birch: Safe Adult-Free Browser</strong>, published by The BirchStack Team.
+      </p>
+
+      <div class="grouped-list">
+        <div class="grouped-row">
+          <h3>Summary &amp; contact details</h3>
+          <table class="meta-table">
+            <tbody>
+              <tr>
+                <th scope="row">App name</th>
+                <td>Birch: Safe Adult-Free Browser (<code>com.birchbrowser.app</code>)</td>
+              </tr>
+              <tr>
+                <th scope="row">Developer</th>
+                <td>The BirchStack Team</td>
+              </tr>
+              <tr>
+                <th scope="row">Effective date</th>
+                <td>24/12/2026</td>
+              </tr>
+              <tr>
+                <th scope="row">Privacy contact</th>
+                <td>help@birchbrowser.com</td>
+              </tr>
+              <tr>
+                <th scope="row">Data collected or shared</th>
+                <td>None. We don't store any data on you or track you in any way. Everything is scanned on your own
+                  device.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grouped-row">
+          <h3>1. What we never collect</h3>
+          <p>
+            Birch does not ask you to sign in or create an account. We never collect or send your search queries, the
+            websites you visit, page titles, screenshots, or images to our servers. Infact, we dont even have servers.
+            Birch includes no advertising, crash-tracking, or analytics tools.
+          </p>
+        </div>
+
+        <div class="grouped-row">
+          <h3>2. What stays on your phone</h3>
+          <p>Everything Birch saves stays strictly on your own phone:</p>
+          <ul class="clean-list">
+            <li><strong>Your settings &amp; Parent PIN:</strong> Your filter choice, theme, search engine, and allowed
+              websites are stored locally on your device. If you create a 4-digit Parent PIN, Birch only saves a
+              scrambled, one-way version of it—never the plain numbers.</li>
+            <li><strong>Open tabs &amp; bookmarks:</strong> Your open tabs and bookmarks stay on your phone so they are
+              there next time you open Birch, unless you turn on <em>Clear browsing data on exit</em> in Settings.</li>
+            <li><strong>Optional browsing history:</strong> History is <strong>off by default</strong>. If you turn it
+              on in Settings, visited pages are saved only on your device and can be cleared anytime.</li>
+            <li><strong>Excluded from cloud backups:</strong> Your local Birch settings, Parent PIN, tabs, and history
+              are kept out of Android cloud backups and phone-to-phone transfers.</li>
+          </ul>
+        </div>
+
+        <div class="grouped-row">
+          <h3>3. Permissions &amp; browsing privacy</h3>
+          <p>
+            Birch does not ask Android for access to your Camera, Microphone, or Location, and automatically denies
+            websites that ask for them. Third-party cookies are blocked by default, and website safety checks happen
+            directly on your phone.
+          </p>
+        </div>
+
+        <div class="grouped-row">
+          <h3>4. Websites you visit &amp; Safe Browsing</h3>
+          <p>
+            Just like any web browser, when you open a webpage or search the web (using DuckDuckGo by default, or Google
+            if you choose it), your phone connects directly to that website or search engine under its own privacy
+            policy. Birch also leaves Android’s built-in Google Safe Browsing warning service turned on to warn about
+            known harmful sites.
+          </p>
+        </div>
+
+        <div class="grouped-row">
+          <h3>5. Translating pages</h3>
+          <p>
+            <strong>Translate page</strong> runs on your phone with Mozilla’s open-source translator, so the text of the
+            page is never sent anywhere. The first time you translate a language, Birch asks before downloading that
+            language pack from Mozilla’s servers (firefox-settings-attachments.cdn.mozilla.net). That download shares
+            only your IP address and which pack you need, under Mozilla’s own privacy policy. No cookies or browsing
+            data are sent. You can delete downloaded packs anytime under <strong>Settings → Translation language
+              packs</strong>.
+          </p>
+        </div>
+
+        <div class="grouped-row">
+          <h3>6. Deleting your data</h3>
+          <p>
+            Because we never create accounts or store anything on our servers, there is nothing held online to request
+            or delete. You can erase all tabs, cookies, history, allowed websites, and your Parent PIN anytime inside
+            the app under <strong>Settings → Clear browsing data</strong> or <strong>Forgot PIN? Reset app</strong>, or
+            simply by uninstalling Birch.
+          </p>
+        </div>
+
+        <div class="grouped-row">
+          <h3>7. Intended age (18+) &amp; parental guidance</h3>
+          <p>
+            Because Birch can browse the open web, it is listed for users <strong>18 and over</strong>—both for adults
+            who want calmer browsing and parents setting up a shared device. Parents who want to restrict other browsers
+            or prevent app removal should use Birch alongside <strong>Google Family Link</strong>.
+          </p>
+        </div>
+
+        <div class="grouped-row">
+          <h3>8. Updates &amp; questions</h3>
+          <p>
+            If this Privacy Policy changes, we will post the updated version here with a new effective date. If you have
+            questions, email help@birchbrowser.com.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" aria-labelledby="support-heading">
+      <h2 id="support-heading">Support &amp; Play Store details</h2>
+      <p>
+        Help resources and store links for Birch Browser.
+      </p>
+
+      <div class="grouped-section">
+        <h3>App &amp; contact details</h3>
+        <div class="grouped-list">
+          <div class="grouped-row">
+            <table class="meta-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Support email</th>
+                  <td>help@birchbrowser.com</td>
+                </tr>
+                <tr>
+                  <th scope="row">Google Play link</th>
+                  <td><span class="todo-tag">[TODO:
+                      https://play.google.com/store/apps/details?id=com.birchbrowser.app]</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Privacy Policy URL</th>
+                  <td><code>https://birchbrowser.com/#privacy</code></td>
+                </tr>
+                <tr>
+                  <th scope="row">Price</th>
+                  <td>100% free (no ads or in-app purchases)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="grouped-row">
+            <h3>Forgot your Parent PIN?</h3>
+            <p>
+              Open <strong>Settings</strong>, tap any locked option to bring up the PIN screen, and tap <strong>Forgot
+                PIN? Reset app</strong>. This erases open tabs, cookies, allowed websites, and the old PIN, sets
+              filtering to Strict mode, and restarts onboarding.
+            </p>
+          </div>
+
+          <div class="grouped-row">
+            <h3>Open-source notices</h3>
+            <p>
+              Birch is built using open-source software and on-device image filters under permissive licenses (including
+              MIT, SIL OFL 1.1, and the <a href="assets/apache_license_2_0.txt">Apache License 2.0</a>). Full
+              third-party credits are also available inside the app under <strong>Settings → About → Open source
+                licenses</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Birch: Safe Adult-Free Browser</span>
+      <span>The BirchStack Team</span>
+    </div>
+  </footer>
+
+  <script src="assets/lottie_light.min.js" defer></script>
+  <script>
+    (function () {
+      var COLOR_SCHEME_KEY = "color-scheme";
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      var themeButtons = Array.prototype.slice.call(document.querySelectorAll("[data-theme-choice]"));
+      var systemDarkMq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      var reducedMotionMq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+
+      function readStoredScheme() {
+        try {
+          var v = localStorage.getItem(COLOR_SCHEME_KEY);
+          return v === "light" || v === "dark" ? v : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function resolvedIsDark(choice) {
+        if (choice === "dark") return true;
+        if (choice === "light") return false;
+        return !!(systemDarkMq && systemDarkMq.matches);
+      }
+
+      function applyThemeUI(choice) {
+        var normalized = choice === "light" || choice === "dark" ? choice : "system";
+        if (meta) {
+          meta.content = normalized === "system" ? "light dark" : normalized;
+        }
+        var sysHint = systemDarkMq && systemDarkMq.matches ? "Follow device theme (currently dark)" : "Follow device theme (currently light)";
+        themeButtons.forEach(function (btn) {
+          var val = btn.getAttribute("data-theme-choice");
+          btn.setAttribute("aria-pressed", val === normalized ? "true" : "false");
+          if (val === "system") {
+            btn.setAttribute("aria-label", sysHint);
+            btn.setAttribute("title", sysHint);
+          }
+        });
+      }
+
+      function setThemeChoice(choice) {
+        try {
+          if (choice === "light" || choice === "dark") {
+            localStorage.setItem(COLOR_SCHEME_KEY, choice);
+          } else {
+            localStorage.removeItem(COLOR_SCHEME_KEY);
+          }
+        } catch (_) { }
+        var normalized = choice === "light" || choice === "dark" ? choice : "system";
+        applyThemeUI(normalized);
+        reloadAnimationsForTheme(resolvedIsDark(normalized));
+      }
+
+      themeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setThemeChoice(btn.getAttribute("data-theme-choice"));
+        });
+      });
+
+      window.addEventListener("storage", function (e) {
+        if (e.key === COLOR_SCHEME_KEY) {
+          var stored = readStoredScheme() || "system";
+          applyThemeUI(stored);
+          reloadAnimationsForTheme(resolvedIsDark(stored));
+        }
+      });
+
+      if (systemDarkMq && typeof systemDarkMq.addEventListener === "function") {
+        systemDarkMq.addEventListener("change", function () {
+          var stored = readStoredScheme();
+          applyThemeUI(stored || "system");
+          if (!stored) {
+            reloadAnimationsForTheme(resolvedIsDark("system"));
+          }
+        });
+      }
+
+      /* Onboarding Lottie color tokens matching OnboardingScreen.kt & Color.kt */
+      var LOTTIE_TOKENS = {
+        light: {
+          surfaceCard: [1, 1, 1, 1],
+          bgGrouped: [0.957, 0.965, 0.973, 1],
+          bgCanvas: [1, 1, 1, 1],
+          borderHairline: [0.886, 0.910, 0.925, 1],
+          accentPrimary: [0.059, 0.463, 0.431, 1],
+          accentSoft: [0.902, 0.957, 0.945, 1],
+          redCardBg: [0.996, 0.886, 0.886, 1],
+          catCardBg: [0.851, 0.914, 0.969, 1],
+          bezelDark: [0.118, 0.161, 0.231, 1],
+          textPrimaryRgb: [0.067, 0.094, 0.110]
+        },
+        dark: {
+          surfaceCard: [0.118, 0.153, 0.180, 1],
+          bgGrouped: [0.086, 0.114, 0.133, 1],
+          bgCanvas: [0.055, 0.075, 0.090, 1],
+          borderHairline: [0.176, 0.224, 0.263, 1],
+          accentPrimary: [0.078, 0.722, 0.651, 1],
+          accentSoft: [0.075, 0.200, 0.188, 1],
+          redCardBg: [0.169, 0.086, 0.094, 1],
+          catCardBg: [0.129, 0.212, 0.290, 1],
+          bezelDark: [0.224, 0.286, 0.341, 1],
+          textPrimaryRgb: [0.945, 0.961, 0.969]
+        }
+      };
+
+      function setShapeColor(node, colorRgba, types) {
+        if (!node || typeof node !== "object") return;
+        if (Array.isArray(node)) {
+          node.forEach(function (item) { setShapeColor(item, colorRgba, types); });
+          return;
+        }
+        if (types.indexOf(node.ty) !== -1 && node.c && typeof node.c === "object") {
+          node.c.k = colorRgba.slice();
+        }
+        if (node.it) setShapeColor(node.it, colorRgba, types);
+      }
+
+      function findGroup(shapes, groupName) {
+        if (!Array.isArray(shapes)) return null;
+        for (var i = 0; i < shapes.length; i++) {
+          var s = shapes[i];
+          if (s.nm === groupName) return s;
+          if (s.it) {
+            var nested = findGroup(s.it, groupName);
+            if (nested) return nested;
+          }
+        }
+        return null;
+      }
+
+      function patchSystemFonts(data) {
+        if (data.fonts && Array.isArray(data.fonts.list)) {
+          data.fonts.list.forEach(function (f) {
+            f.fFamily = "-apple-system, BlinkMacSystemFont, Roboto, sans-serif";
+          });
+        }
+        (data.layers || []).forEach(function (layer) {
+          if (layer.ty === 5 && layer.t && layer.t.d && Array.isArray(layer.t.d.k)) {
+            layer.t.d.k.forEach(function (kf) {
+              if (kf.s) kf.s.f = "sans-serif";
+            });
+          }
+        });
+      }
+
+      function rethemeProtection(raw, isDark) {
+        var data = JSON.parse(JSON.stringify(raw));
+        var t = isDark ? LOTTIE_TOKENS.dark : LOTTIE_TOKENS.light;
+        patchSystemFonts(data);
+        (data.layers || []).forEach(function (layer) {
+          var nm = layer.nm;
+          if (nm === "phone_frame") {
+            setShapeColor(findGroup(layer.shapes, "screen"), t.surfaceCard, ["fl"]);
+            if (isDark) {
+              setShapeColor(findGroup(layer.shapes, "bezel"), t.bezelDark, ["st"]);
+              setShapeColor(findGroup(layer.shapes, "side_button_left_bottom"), t.bezelDark, ["fl"]);
+              setShapeColor(findGroup(layer.shapes, "side_button_left_top"), t.bezelDark, ["fl"]);
+              setShapeColor(findGroup(layer.shapes, "power_button_right"), t.bezelDark, ["fl"]);
+              setShapeColor(findGroup(layer.shapes, "gesture_bar"), t.borderHairline, ["fl"]);
+            }
+          } else if (nm === "card_border") {
+            setShapeColor(layer.shapes, t.borderHairline, ["st"]);
+          } else if (nm === "image_card_safe") {
+            setShapeColor(layer.shapes, t.bgGrouped, ["fl"]);
+          } else if (nm === "image_card_red") {
+            setShapeColor(layer.shapes, t.redCardBg, ["fl"]);
+          } else if (nm === "image_card_cat") {
+            setShapeColor(layer.shapes, t.catCardBg, ["fl"]);
+          } else if (nm === "lock_circle") {
+            setShapeColor(layer.shapes, t.accentSoft, ["fl"]);
+          } else if (nm === "hidden_pill") {
+            setShapeColor(findGroup(layer.shapes, "pill_bg"), t.accentSoft, ["fl"]);
+            setShapeColor(findGroup(layer.shapes, "status_dot"), t.accentPrimary, ["fl"]);
+          } else if (nm === "padlock_icon") {
+            setShapeColor(findGroup(layer.shapes, "body"), t.accentPrimary, ["fl"]);
+            setShapeColor(findGroup(layer.shapes, "shackle"), t.accentPrimary, ["st"]);
+            setShapeColor(findGroup(layer.shapes, "keyhole"), t.bgCanvas, ["fl"]);
+          } else if (nm === "scanner_line" || nm === "scanner_line_trail_0") {
+            setShapeColor(findGroup(layer.shapes, "laser"), t.accentPrimary, ["fl"]);
+            setShapeColor(findGroup(layer.shapes, "soft_trail"), t.accentSoft, ["fl"]);
+          } else if (nm === "hidden_label" && layer.ty === 5 && layer.t && layer.t.d && Array.isArray(layer.t.d.k)) {
+            layer.t.d.k.forEach(function (kf) {
+              if (kf.s) {
+                kf.s.fc = t.textPrimaryRgb.slice();
+                kf.s.sc = t.textPrimaryRgb.slice();
+              }
+            });
+          }
+        });
+        return data;
+      }
+
+      function rethemeBranch(raw, isDark) {
+        var data = JSON.parse(JSON.stringify(raw));
+        var t = isDark ? LOTTIE_TOKENS.dark : LOTTIE_TOKENS.light;
+        (data.layers || []).forEach(function (layer) {
+          var nm = layer.nm;
+          if (nm === "branch") {
+            var bark = findGroup(layer.shapes, "bark");
+            setShapeColor(bark, t.bgGrouped, ["fl"]);
+            setShapeColor(bark, t.borderHairline, ["st"]);
+          } else if (nm === "leaf_dark") {
+            setShapeColor(layer.shapes, t.accentPrimary, ["fl"]);
+          } else if (nm === "bird_head") {
+            setShapeColor(findGroup(layer.shapes, "head"), t.accentPrimary, ["fl"]);
+          } else if (nm === "bird_base") {
+            setShapeColor(findGroup(layer.shapes, "body"), t.accentPrimary, ["fl"]);
+            setShapeColor(findGroup(layer.shapes, "tail"), t.accentPrimary, ["fl", "st"]);
+            setShapeColor(findGroup(layer.shapes, "chest"), t.accentSoft, ["fl"]);
+          } else if (nm === "bird_wing") {
+            setShapeColor(layer.shapes, t.accentSoft, ["fl"]);
+          }
+        });
+        return data;
+      }
+
+      var reduceMotion = !!(reducedMotionMq && reducedMotionMq.matches);
+      var specs = {
+        protection: {
+          containerId: "lottie-protection",
+          url: "assets/onboarding_protection_anim.json",
+          retheme: rethemeProtection,
+          staticFrame: 120,
+          raw: null,
+          anim: null
+        },
+        branch: {
+          containerId: "lottie-branch",
+          url: "assets/onboarding_birch_branch_anim.json",
+          retheme: rethemeBranch,
+          staticFrame: 60,
+          raw: null,
+          anim: null
+        }
+      };
+
+      function mountAnimation(key, isDark) {
+        var spec = specs[key];
+        if (!spec.raw || !window.lottie) return;
+        var container = document.getElementById(spec.containerId);
+        if (!container) return;
+        var resumeFrame = spec.anim ? spec.anim.currentFrame : spec.staticFrame;
+        if (spec.anim) {
+          spec.anim.destroy();
+          spec.anim = null;
+        }
+        container.textContent = "";
+        var data = spec.retheme(spec.raw, isDark);
+        spec.anim = window.lottie.loadAnimation({
+          container: container,
+          renderer: "svg",
+          loop: true,
+          autoplay: !reduceMotion,
+          animationData: data,
+          rendererSettings: {
+            preserveAspectRatio: "xMidYMid meet"
+          }
+        });
+        if (reduceMotion) {
+          spec.anim.goToAndStop(spec.staticFrame, true);
+        } else if (resumeFrame > 0 && resumeFrame !== spec.staticFrame) {
+          spec.anim.goToAndPlay(resumeFrame, true);
+        }
+      }
+
+      function reloadAnimationsForTheme(isDark) {
+        Object.keys(specs).forEach(function (key) {
+          mountAnimation(key, isDark);
+        });
+      }
+
+      if (reducedMotionMq && typeof reducedMotionMq.addEventListener === "function") {
+        reducedMotionMq.addEventListener("change", function (e) {
+          reduceMotion = e.matches;
+          Object.keys(specs).forEach(function (key) {
+            var spec = specs[key];
+            if (spec.anim) {
+              if (reduceMotion) {
+                spec.anim.goToAndStop(spec.staticFrame, true);
+              } else {
+                spec.anim.play();
+              }
+            }
+          });
+        });
+      }
+
+      function initLotties() {
+        var initialDark = resolvedIsDark(readStoredScheme() || "system");
+        Object.keys(specs).forEach(function (key) {
+          var spec = specs[key];
+          fetch(spec.url)
+            .then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.json();
+            })
+            .then(function (json) {
+              spec.raw = json;
+              mountAnimation(key, initialDark);
+            })
+            .catch(function () { });
+        });
+      }
+
+      applyThemeUI(readStoredScheme() || "system");
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initLotties);
+      } else {
+        initLotties();
+      }
+    })();
+  </script>
+</body>
+
+</html>
