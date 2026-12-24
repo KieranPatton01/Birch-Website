@@ -452,25 +452,9 @@
         return null;
       }
 
-      function patchSystemFonts(data) {
-        if (data.fonts && Array.isArray(data.fonts.list)) {
-          data.fonts.list.forEach(function (f) {
-            f.fFamily = "-apple-system, BlinkMacSystemFont, Roboto, sans-serif";
-          });
-        }
-        (data.layers || []).forEach(function (layer) {
-          if (layer.ty === 5 && layer.t && layer.t.d && Array.isArray(layer.t.d.k)) {
-            layer.t.d.k.forEach(function (kf) {
-              if (kf.s) kf.s.f = "sans-serif";
-            });
-          }
-        });
-      }
-
       function rethemeProtection(raw, isDark) {
         var data = JSON.parse(JSON.stringify(raw));
         var t = isDark ? LOTTIE_TOKENS.dark : LOTTIE_TOKENS.light;
-        patchSystemFonts(data);
         (data.layers || []).forEach(function (layer) {
           var nm = layer.nm;
           if (nm === "phone_frame") {
