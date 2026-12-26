@@ -1,0 +1,13 @@
+{
+  "name": "birch-cookie-banners",
+  "private": true,
+  "description": "Builds Birch's bundled cookie banner script and rules (app/src/main/assets/cookie_banners). See README.md.",
+  "license": "MPL-2.0",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "@duckduckgo/autoconsent": "19.3.0",
+    "esbuild": "0.28.2"
+  }
+}

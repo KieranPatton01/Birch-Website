@@ -204,6 +204,7 @@ button:focus-visible {
 }
 
 .theme-btn {
+  position: relative;
   appearance: none;
   border: 0;
   background: transparent;
@@ -213,11 +214,19 @@ button:focus-visible {
   font-weight: 500;
   line-height: 14px;
   min-height: 26px;
+  min-width: 44px;
   padding: 0 7px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
   text-align: center;
+}
+
+/* The buttons look small, but can be tapped 44 px high. */
+.theme-btn::after {
+  content: "";
+  position: absolute;
+  inset: -9px 0;
 }
 
 .theme-btn[aria-pressed="true"] {
@@ -229,8 +238,28 @@ button:focus-visible {
 .primary-nav {
   grid-area: nav;
   border-top: 1px solid var(--border-hairline);
-  margin-inline: calc(-1 * max(20px, env(safe-area-inset-left)));
-  padding-inline: max(20px, env(safe-area-inset-left));
+  margin-inline: calc(-1 * max(20px, env(safe-area-inset-left))) calc(-1 * max(20px, env(safe-area-inset-right)));
+  padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right));
+}
+
+/* The name and the three theme buttons do not fit side by side on a narrow phone. */
+@media (max-width: 419px) {
+  .header-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "brand"
+      "theme"
+      "nav";
+  }
+
+  .brand {
+    min-height: 48px;
+  }
+
+  .theme-segmented {
+    justify-self: stretch;
+    margin-bottom: 10px;
+  }
 }
 
 .nav-links {
@@ -265,7 +294,7 @@ button:focus-visible {
 
 @media (min-width: 720px) {
   .container {
-    padding-inline: 28px;
+    padding-inline: max(28px, env(safe-area-inset-left)) max(28px, env(safe-area-inset-right));
   }
 
   .header-grid {
@@ -383,17 +412,14 @@ p:last-child {
   max-width: 640px;
 }
 
-.todo-tag {
-  display: inline-block;
-  padding: 1px 7px;
-  border-radius: 6px;
-  background-color: var(--surface-input);
-  border: 1px dashed var(--accent-primary);
-  color: var(--text-primary);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 13px;
-  line-height: 20px;
-  word-break: break-word;
+/* A heading for screen readers, where the design has none. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* App intro animation stages (matching 24dp bg_grouped + 1dp hairline) */

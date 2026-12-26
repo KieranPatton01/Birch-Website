@@ -84,6 +84,8 @@
         </p>
       </div>
 
+      <h2 class="visually-hidden">What Birch does</h2>
+
       <div class="stage-grid">
         <article class="stage-card" aria-label="On-device image filtering walkthrough">
           <div class="stage-viewport">
@@ -159,11 +161,11 @@
               </tr>
               <tr>
                 <th scope="row">Effective date</th>
-                <td>24/12/2026</td>
+                <td><time datetime="2026-12-26">2026-12-26</time></td>
               </tr>
               <tr>
                 <th scope="row">Privacy contact</th>
-                <td>help@birchbrowser.com</td>
+                <td><a href="mailto:help@birchbrowser.com">help@birchbrowser.com</a></td>
               </tr>
               <tr>
                 <th scope="row">Data collected or shared</th>
@@ -178,7 +180,7 @@
           <h3>1. What we never collect</h3>
           <p>
             Birch does not ask you to sign in or create an account. We never collect or send your search queries, the
-            websites you visit, page titles, screenshots, or images to our servers. Infact, we dont even have servers.
+            websites you visit, page titles, screenshots, or images to our servers. In fact, we don’t even have servers.
             Birch includes no advertising, crash-tracking, or analytics tools.
           </p>
         </div>
@@ -188,12 +190,18 @@
           <p>Everything Birch saves stays strictly on your own phone:</p>
           <ul class="clean-list">
             <li><strong>Your settings &amp; Parent PIN:</strong> Your filter choice, theme, search engine, and allowed
-              websites are stored locally on your device. If you create a 4-digit Parent PIN, Birch only saves a
+              websites are stored locally on your device, and so are small preferences such as page zoom and the languages you
+              always translate. If you create a 4-digit Parent PIN, Birch only saves a
               scrambled, one-way version of it—never the plain numbers.</li>
             <li><strong>Open tabs &amp; bookmarks:</strong> Your open tabs and bookmarks stay on your phone so they are
-              there next time you open Birch, unless you turn on <em>Clear browsing data on exit</em> in Settings.</li>
+              there next time you open Birch, unless you turn on <em>Clear when I leave Birch</em> under <strong>Settings → Privacy and data</strong>.</li>
             <li><strong>Optional browsing history:</strong> History is <strong>off by default</strong>. If you turn it
               on in Settings, visited pages are saved only on your device and can be cleared anytime.</li>
+            <li><strong>Downloads:</strong> Pictures you download are checked on your phone before they are saved. When
+              you download a PDF, Birch offers to check its pages for explicit pictures. That scan also runs on your
+              phone, and it is not a virus check.</li>
+            <li><strong>Built-in lists:</strong> The lists Birch uses to reject cookie pop-ups and to block ads and
+              trackers come with the app. Using them sends nothing.</li>
             <li><strong>Excluded from cloud backups:</strong> Your local Birch settings, Parent PIN, tabs, and history
               are kept out of Android cloud backups and phone-to-phone transfers.</li>
           </ul>
@@ -211,8 +219,8 @@
         <div class="grouped-row">
           <h3>4. Websites you visit &amp; Safe Browsing</h3>
           <p>
-            Just like any web browser, when you open a webpage or search the web (using DuckDuckGo by default, or Google
-            if you choose it), your phone connects directly to that website or search engine under its own privacy
+            Just like any web browser, when you open a webpage or search the web (using DuckDuckGo by default, or Google,
+            Bing or Yahoo if you choose one of them), your phone connects directly to that website or search engine under its own privacy
             policy. Birch also leaves Android’s built-in Google Safe Browsing warning service turned on to warn about
             known harmful sites.
           </p>
@@ -225,8 +233,8 @@
             page is never sent anywhere. The first time you translate a language, Birch asks before downloading that
             language pack from Mozilla’s servers (firefox-settings-attachments.cdn.mozilla.net). That download shares
             only your IP address and which pack you need, under Mozilla’s own privacy policy. No cookies or browsing
-            data are sent. You can delete downloaded packs anytime under <strong>Settings → Translation language
-              packs</strong>.
+            data are sent. You can delete downloaded packs anytime under <strong>Settings → Privacy and data →
+              Translation language packs</strong>.
           </p>
         </div>
 
@@ -235,7 +243,7 @@
           <p>
             Because we never create accounts or store anything on our servers, there is nothing held online to request
             or delete. You can erase all tabs, cookies, history, allowed websites, and your Parent PIN anytime inside
-            the app under <strong>Settings → Clear browsing data</strong> or <strong>Forgot PIN? Reset app</strong>, or
+            the app under <strong>Settings → Privacy and data → Clear browsing data</strong> or <strong>Forgot PIN? Reset app</strong>, or
             simply by uninstalling Birch.
           </p>
         </div>
@@ -253,7 +261,7 @@
           <h3>8. Updates &amp; questions</h3>
           <p>
             If this Privacy Policy changes, we will post the updated version here with a new effective date. If you have
-            questions, email help@birchbrowser.com.
+            questions, email <a href="mailto:help@birchbrowser.com">help@birchbrowser.com</a>.
           </p>
         </div>
       </div>
@@ -273,16 +281,15 @@
               <tbody>
                 <tr>
                   <th scope="row">Support email</th>
-                  <td>help@birchbrowser.com</td>
+                  <td><a href="mailto:help@birchbrowser.com">help@birchbrowser.com</a></td>
                 </tr>
                 <tr>
                   <th scope="row">Google Play link</th>
-                  <td><span class="todo-tag">[TODO:
-                      https://play.google.com/store/apps/details?id=com.birchbrowser.app]</span></td>
+                  <td>Coming soon on Google Play</td>
                 </tr>
                 <tr>
                   <th scope="row">Privacy Policy URL</th>
-                  <td><code>https://birchbrowser.com/#privacy</code></td>
+                  <td><a href="#privacy">https://birchbrowser.com/#privacy</a></td>
                 </tr>
                 <tr>
                   <th scope="row">Price</th>
@@ -304,10 +311,11 @@
           <div class="grouped-row">
             <h3>Open-source notices</h3>
             <p>
-              Birch is built using open-source software and on-device image filters under permissive licenses (including
-              MIT, SIL OFL 1.1, and the <a href="assets/apache_license_2_0.txt">Apache License 2.0</a>). Full
-              third-party credits are also available inside the app under <strong>Settings → About → Open source
-                licenses</strong>.
+              Birch and this website use open-source software, on-device image filters and lists under licenses that
+              include MIT, ISC, BSD, SIL OFL 1.1, MPL 2.0, CC BY-SA 3.0 and the
+              <a href="assets/apache_license_2_0.txt">Apache License 2.0</a>. Read the
+              <a href="licenses.txt">credits and license texts</a>, or find them inside the app under
+              <strong>Settings → Help and about → Open source licenses</strong>.
             </p>
           </div>
         </div>
